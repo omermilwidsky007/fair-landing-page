@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>העולם של פייר, נעים להכיר | fair</title>
+<meta name="description" content="כל מה שמרכיב את פייר במקום אחד: עולם המושגים, המערכת, המודל השקוף והביטחון שלכם. בחרו עולם והתחילו.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FDFBF7;
+  --ink:#1F1F1F;
+  --pink:#E376D5;
+  --orange:#FFA01F;
+  --coral:#F4595F;
+  --green:#27C378;
+  --beige:#F0E1D6;
+  --pink-soft:#FADCF5;
+  --orange-soft:#FFEBCF;
+  --green-soft:#D8F5E7;
+  --coral-soft:#FDDEDF;
+  --grey:#69696B;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Heebo',-apple-system,sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+img{max-width:100%}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(253,251,247,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(31,31,31,.07);
+}
+.header-inner{
+  max-width:1200px;margin:0 auto;
+  display:flex;align-items:center;gap:28px;
+  padding:14px 24px;
+}
+.logo{
+  font-weight:900;font-size:30px;letter-spacing:-1px;
+  transform:rotate(-4deg);
+  color:var(--ink);
+  line-height:1;
+}
+.logo span{color:var(--pink)}
+nav{display:flex;gap:22px;font-size:15px;font-weight:500}
+nav a:hover{color:var(--pink)}
+.header-cta{margin-inline-start:auto;display:flex;align-items:center;gap:14px}
+.btn{
+  display:inline-block;
+  border-radius:180px;
+  padding:11px 28px;
+  font-weight:700;font-size:16px;
+  transition:transform .15s ease, box-shadow .15s ease;
+  cursor:pointer;border:none;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(31,31,31,.15)}
+.btn-pink{background:var(--pink);color:#fff}
+.btn-orange{background:var(--orange);color:var(--ink)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);padding:9px 26px}
+.link-plain{font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:4px}
+
+/* ---------- hero ---------- */
+.hero{
+  max-width:1000px;margin:0 auto;
+  padding:72px 24px 40px;
+  text-align:center;
+}
+.hero h1{
+  font-weight:900;
+  font-size:clamp(38px,6.5vw,72px);
+  line-height:1.12;
+  letter-spacing:-1px;
+}
+.hero h1 .accent{color:var(--pink)}
+.hero .tagline{
+  margin-top:18px;
+  font-size:clamp(18px,2.4vw,24px);
+  font-weight:700;
+  color:var(--coral);
+}
+.hero p.lead{
+  margin:22px auto 0;
+  max-width:720px;
+  font-size:17px;
+  color:#3a3a3a;
+}
+.hero .hero-cta{margin-top:32px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ---------- worlds wheel ---------- */
+.worlds{
+  position:relative;
+  max-width:1100px;margin:0 auto;
+  padding:30px 24px 90px;
+}
+.worlds h2{
+  text-align:center;font-weight:900;
+  font-size:clamp(26px,4vw,40px);
+  margin-bottom:8px;
+}
+.worlds .sub{text-align:center;color:var(--grey);font-size:17px;margin-bottom:40px}
+.wheel{
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,320px));
+  justify-content:center;
+  gap:38px 120px;
+}
+.wheel::before{
+  content:"";
+  position:absolute;inset:0;margin:auto;
+  width:min(560px,80%);aspect-ratio:1;
+  border:1.5px solid rgba(31,31,31,.10);
+  border-radius:50%;
+  pointer-events:none;
+}
+.wheel::after{
+  content:"בחרו עולם\A להתחיל ממנו";
+  white-space:pre;
+  position:absolute;inset:0;margin:auto;
+  width:190px;height:190px;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  border:1.5px solid rgba(31,31,31,.10);
+  border-radius:50%;
+  font-weight:800;font-size:20px;
+  color:var(--ink);
+  background:var(--cream);
+  pointer-events:none;
+}
+.world-card{
+  position:relative;z-index:2;
+  border-radius:22px;
+  padding:34px 28px 28px;
+  min-height:210px;
+  display:flex;flex-direction:column;justify-content:flex-end;gap:8px;
+  box-shadow:0 14px 30px rgba(31,31,31,.10);
+  transition:transform .2s ease, box-shadow .2s ease;
+  cursor:pointer;
+}
+.world-card:hover{transform:rotate(0deg) scale(1.04)!important;box-shadow:0 20px 42px rgba(31,31,31,.16)}
+.world-card .icon{font-size:44px;line-height:1;margin-bottom:auto}
+.world-card h3{font-weight:900;font-size:24px}
+.world-card p{font-size:14.5px;line-height:1.45;color:rgba(31,31,31,.72)}
+.world-card .go{font-weight:700;font-size:14px;margin-top:6px}
+.wc-pink{background:var(--pink-soft);transform:rotate(-3deg)}
+.wc-pink h3,.wc-pink .go{color:#B0389F}
+.wc-orange{background:var(--orange-soft);transform:rotate(2.5deg)}
+.wc-orange h3,.wc-orange .go{color:#C06B00}
+.wc-green{background:var(--green-soft);transform:rotate(3deg)}
+.wc-green h3,.wc-green .go{color:#0E8A50}
+.wc-coral{background:var(--coral-soft);transform:rotate(-2.5deg)}
+.wc-coral h3,.wc-coral .go{color:#CE2F36}
+
+/* ---------- strip ---------- */
+.strip{
+  background:var(--ink);color:var(--cream);
+  padding:56px 24px;
+}
+.strip-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:36px;text-align:center}
+.strip .num{font-weight:900;font-size:40px}
+.strip .num.c1{color:var(--pink)}
+.strip .num.c2{color:var(--orange)}
+.strip .num.c3{color:var(--green)}
+.strip p{font-size:15px;color:rgba(253,251,247,.8)}
+
+/* ---------- inner pages ---------- */
+.page{display:none}
+.page.active{display:block}
+.inner-hero{padding:64px 24px 44px;text-align:center}
+.inner-hero .crumb{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:14px;font-weight:600;margin-bottom:26px;
+  color:var(--grey);
+}
+.inner-hero .crumb a{text-decoration:underline;text-underline-offset:3px}
+.inner-hero h1{font-weight:900;font-size:clamp(32px,5vw,56px);line-height:1.15}
+.inner-hero p{max-width:700px;margin:18px auto 0;font-size:17px;color:#3a3a3a}
+.ih-pink{background:var(--pink-soft)}
+.ih-pink h1{color:#B0389F}
+.ih-orange{background:var(--orange-soft)}
+.ih-orange h1{color:#C06B00}
+.ih-green{background:var(--green-soft)}
+.ih-green h1{color:#0E8A50}
+.ih-coral{background:var(--coral-soft)}
+.ih-coral h1{color:#CE2F36}
+
+.cards-section{max-width:1100px;margin:0 auto;padding:56px 24px}
+.cards-section h2{font-weight:900;font-size:clamp(24px,3.4vw,34px);margin-bottom:8px;text-align:center}
+.cards-section .sec-sub{text-align:center;color:var(--grey);margin-bottom:38px;font-size:16px}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.info-card{
+  background:#fff;
+  border:1px solid rgba(31,31,31,.07);
+  border-radius:20px;
+  padding:28px 26px;
+  display:flex;flex-direction:column;gap:10px;
+  box-shadow:0 8px 22px rgba(31,31,31,.05);
+}
+.info-card .icon{font-size:34px;line-height:1}
+.info-card h3{font-weight:800;font-size:20px}
+.info-card p{font-size:15px;color:#444;flex:1}
+.info-card .btn{align-self:flex-start;font-size:14.5px;padding:9px 22px;margin-top:6px}
+.tag{
+  display:inline-block;align-self:flex-start;
+  font-size:12.5px;font-weight:700;
+  padding:3px 12px;border-radius:100px;
+}
+.tag-pink{background:var(--pink-soft);color:#B0389F}
+.tag-orange{background:var(--orange-soft);color:#C06B00}
+.tag-green{background:var(--green-soft);color:#0E8A50}
+.tag-coral{background:var(--coral-soft);color:#CE2F36}
+
+.note{
+  max-width:900px;margin:0 auto;padding:0 24px 56px;
+}
+.note-box{
+  background:var(--beige);
+  border-radius:20px;
+  padding:28px 30px;
+  display:flex;gap:18px;align-items:flex-start;
+}
+.note-box .icon{font-size:30px}
+.note-box strong{display:block;font-size:17px;margin-bottom:4px}
+.note-box p{font-size:14.5px;color:#4a4a4a}
+
+.page-cta{
+  text-align:center;padding:20px 24px 80px;
+}
+.page-cta .big{font-weight:900;font-size:clamp(24px,3.4vw,34px);margin-bottom:20px}
+.back-row{text-align:center;padding:0 24px 60px}
+.back-link{
+  display:inline-flex;align-items:center;gap:8px;
+  font-weight:700;font-size:16px;
+  color:var(--ink);
+  border-bottom:2px solid var(--pink);
+  padding-bottom:2px;
+}
+
+/* ---------- footer ---------- */
+footer{background:var(--ink);color:var(--cream);padding:52px 24px 32px}
+.footer-inner{max-width:1100px;margin:0 auto}
+.footer-top{display:flex;flex-wrap:wrap;gap:34px;align-items:flex-start;justify-content:space-between;margin-bottom:34px}
+.footer-logo{font-weight:900;font-size:32px;transform:rotate(-4deg);color:var(--cream)}
+.footer-logo span{color:var(--pink)}
+.footer-links{display:flex;gap:26px;flex-wrap:wrap;font-size:15px}
+.footer-links a:hover{color:var(--pink)}
+.disclaimer{font-size:12px;color:rgba(253,251,247,.55);line-height:1.7;border-top:1px solid rgba(253,251,247,.12);padding-top:22px}
+
+@media(max-width:760px){
+  nav{display:none}
+  .wheel{grid-template-columns:1fr;gap:22px}
+  .wheel::before,.wheel::after{display:none}
+  .world-card{transform:none!important;min-height:0}
+  .strip-inner{grid-template-columns:1fr;gap:26px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="https://www.fair.co.il" target="_blank" rel="noopener">fai<span>r</span></a>
+    <nav>
+      <a href="#" data-nav="concepts">עולם המושגים</a>
+      <a href="#" data-nav="system">המערכת</a>
+      <a href="#" data-nav="model">המודל</a>
+      <a href="#" data-nav="security">ביטחון</a>
+    </nav>
+    <div class="header-cta">
+      <a class="link-plain" href="https://account.fair.co.il/" target="_blank" rel="noopener">כניסה לחשבונך</a>
+      <a class="btn btn-orange" href="https://join.fair.co.il/" target="_blank" rel="noopener">הרשמה</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HOME ================= -->
+<main id="page-home" class="page active">
+
+  <section class="hero">
+    <h1>העולם של פייר,<br><span class="accent">נעים להכיר.</span></h1>
+    <div class="tagline">השקעה בקרנות נאמנות היא לא מדע בשמיים. היא פשוט פייר.</div>
+    <p class="lead">
+      ריכזנו כאן את כל מה שמרכיב את פייר: המושגים שכדאי להכיר, המערכת שעושה את העבודה,
+      המודל שבזכותו אין אותיות קטנות, והביטחון שמאחורי הכסף שלכם.
+      בחרו עולם, צללו פנימה, וצאו עם תשובות.
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-pink" href="https://join.fair.co.il/" target="_blank" rel="noopener">סקרנתם? בואו נתחיל</a>
+      <a class="btn btn-ghost" href="https://funds.fair.co.il" target="_blank" rel="noopener">הצצה למערכת</a>
+    </div>
+  </section>
+
+  <section class="worlds">
+    <h2>העולמות של פייר</h2>
+    <p class="sub">כל עולם פותח עמוד עם כל מה שצריך לדעת בנושא</p>
+    <div class="wheel">
+      <div class="world-card wc-pink" data-open="concepts">
+        <div class="icon">📖</div>
+        <h3>עולם המושגים</h3>
+        <p>קרן כספית, קרן מחקה, דמי ניהול, נזילות — כל המילים הגדולות, מוסברות בפשטות.</p>
+        <div class="go">להיכנס לעולם ←</div>
+      </div>
+      <div class="world-card wc-orange" data-open="system">
+        <div class="icon">📱</div>
+        <h3>המערכת של פייר</h3>
+        <p>איך מחפשים, משווים ורוכשים קרן בקליק — כולל אוטומציה, הפקדה מהירה ומט״ח אונליין.</p>
+        <div class="go">להיכנס לעולם ←</div>
+      </div>
+      <div class="world-card wc-green" data-open="model">
+        <div class="icon">🤝</div>
+        <h3>המודל: שקוף ומשתלם</h3>
+        <p>בלי עמלות נסתרות, בלי דמי משמרת, בלי אותיות קטנות. איך זה עובד ולמה זה משתלם.</p>
+        <div class="go">להיכנס לעולם ←</div>
+      </div>
+      <div class="world-card wc-coral" data-open="security">
+        <div class="icon">🛡️</div>
+        <h3>ביטחון ורגולציה</h3>
+        <p>חבר בורסה מפוקח, חשבונות נאמנות נפרדים ואבטחת מידע — ככה שומרים על הכסף שלכם.</p>
+        <div class="go">להיכנס לעולם ←</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="strip">
+    <div class="strip-inner">
+      <div>
+        <div class="num c1">250 ₪</div>
+        <p>זה כל מה שצריך כדי להתחיל להשקיע בפייר</p>
+      </div>
+      <div>
+        <div class="num c2">24/7</div>
+        <p>איתור ורכישת קרנות אונליין, בלי זמני המתנה</p>
+      </div>
+      <div>
+        <div class="num c3">0</div>
+        <p>עמלות נסתרות, דמי משמרת ואותיות קטנות</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-cta">
+    <p class="big" style="margin-top:60px">ההשקעה הבאה שלכם קרובה מתמיד</p>
+    <a class="btn btn-pink" href="https://join.fair.co.il/join" target="_blank" rel="noopener">בואו נתחיל</a>
+  </section>
+
+</main>
+
+<!-- ================= CONCEPTS ================= -->
+<main id="page-concepts" class="page">
+  <section class="inner-hero ih-pink">
+    <div class="crumb"><a href="#" data-nav="home">כל העולמות</a> ‹ עולם המושגים</div>
+    <h1>עולם המושגים, זה פייר.</h1>
+    <p>
+      עולם ההשקעות אוהב מילים גדולות. אנחנו אוהבים להסביר אותן בקטנה.
+      הנה המושגים שיעזרו לכם להבין בדיוק במה אתם משקיעים — בלי ז׳רגון ובלי כאב ראש.
+    </p>
+  </section>
+
+  <section class="cards-section">
+    <h2>המושגים שכדאי להכיר</h2>
+    <p class="sec-sub">כל מושג בכמה משפטים, ומשם — למרכז הידע שלנו להעמקה</p>
+    <div class="cards-grid">
+      <div class="info-card">
+        <span class="tag tag-pink">הבסיס</span>
+        <h3>קרן נאמנות</h3>
+        <p>מכשיר השקעה משותף: הרבה משקיעים, מנהל השקעות מקצועי אחד, ופיזור רחב של ניירות ערך. אתם קונים יחידות — והקרן עושה את העבודה.</p>
+        <a class="btn btn-pink" href="https://www.fair.co.il/knowledge-center/" target="_blank" rel="noopener">להעמקה במרכז הידע</a>
+      </div>
+      <div class="info-card">
+        <span class="tag tag-pink">הסולידית</span>
+        <h3>קרן כספית</h3>
+        <p>השקעה במזומנים, פיקדונות ואג״ח סולידיות. סיכון ומיסוי נמוכים, נזילות יומית ותשואה ששואפת לריבית בנק ישראל. כמו פיקדון — רק גמיש יותר.</p>
+        <a class="btn btn-pink" href="https://funds.fair.co.il/search/funds?categories=7" target="_blank" rel="noopener">לצפייה בקרנות כספיות</a>
+      </div>
+      <div class="info-card">
+        <span class="tag tag-pink">עוקבת המדדים</span>
+        <h3>קרן מחקה</h3>
+        <p>קרן שעוקבת אחרי מדד — מ־S&P 500 ועד ת״א 35. לא מנסה להכות את השוק, פשוט צמודה אליו, בדמי ניהול נמוכים במיוחד.</p>
+        <a class="btn btn-pink" href="https://funds.fair.co.il/search/funds?fundType=4" target="_blank" rel="noopener">לצפייה בקרנות מחקות</a>
+      </div>
+      <div class="info-card">
+        <span class="tag tag-pink">המנייתיות</span>
+        <h3>קרן מנייתית</h3>
+        <p>קרן שמשקיעה בעיקר במניות, בארץ או בחו״ל — לפי סקטור, אזור גיאוגרפי או התמחות. פוטנציאל תשואה גבוה יותר, לצד סיכון גבוה יותר.</p>
+        <a class="btn btn-pink" href="https://funds.fair.co.il/search/funds?categories=3" target="_blank" rel="noopener">לצפייה בקרנות מנייתיות</a>
+      </div>
+      <div class="info-card">
+        <span class="tag tag-pink">החדשה בשכונה</span>
+        <h3>קרן גידור בנאמנות</h3>
+        <p>השקעה משותפת ששואפת למקסם את הסיכוי לרווח גם בשוק לא יציב. רפורמה שהושקה בישראל ב־2023 — ופייר בין הראשונים להנגיש אותה.</p>
+        <a class="btn btn-pink" href="https://funds.fair.co.il/search/funds?fundType=6" target="_blank" rel="noopener">לצפייה בקרנות גידור</a>
+      </div>
+      <div class="info-card">
+        <span class="tag tag-pink">מילון כיס</span>
+        <h3>דמי ניהול, נזילות ומס במקור</h3>
+        <p>דמי ניהול — מה שהקרן גובה על הניהול. נזילות — כמה מהר הכסף חוזר אליכם. ניכוי מס במקור — אנחנו מנכים לפי הדין, ואתם לא רודפים אחרי טפסים.</p>
+        <a class="btn btn-pink" href="https://www.fair.co.il/knowledge-center/" target="_blank" rel="noopener">לכל המדריכים</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="note">
+    <div class="note-box">
+      <div class="icon">💡</div>
+      <div>
+        <strong>הידעתם?</strong>
+        <p>חצי טריליון שקלים "מתבזבזים" כרגע בחשבונות עו״ש ופיקדונות לא יעילים. להכיר את המושגים זה הצעד הראשון להפוך כסף רדום למנוע צמיחה.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="page-cta">
+    <p class="big">מרגישים שאתם כבר מדברים "קרנות" שוטף?</p>
+    <a class="btn btn-pink" href="https://join.fair.co.il/" target="_blank" rel="noopener">בואו נתחיל להשקיע</a>
+  </section>
+
+  <div class="back-row"><a class="back-link" href="#" data-nav="home">→ חזרה לכל העולמות</a></div>
+</main>
+
+<!-- ================= SYSTEM ================= -->
+<main id="page-system" class="page">
+  <section class="inner-hero ih-orange">
+    <div class="crumb"><a href="#" data-nav="home">כל העולמות</a> ‹ המערכת של פייר</div>
+    <h1>מערכת שעובדת בשבילכם, זה פייר.</h1>
+    <p>
+      לראשונה בישראל: איתור, השוואה ורכישה של קרנות נאמנות — אונליין, מיידי ובלי בירוקרטיה.
+      ככה נראית השקעה כשהטכנולוגיה באמת עושה את העבודה.
+    </p>
+  </section>
+
+  <section class="cards-section">
+    <h2>מה המערכת יודעת לעשות?</h2>
+    <p class="sec-sub">מהרשמה ראשונה ועד רכישה אוטומטית קבועה</p>
+    <div class="cards-grid">
+      <div class="info-card">
+        <span class="tag tag-orange">חיפוש חכם</span>
+        <h3>איתור ומיון קרנות</h3>
+        <p>מנוע חיפוש שמאפשר לסנן לפי קטגוריה, דמי ניהול, תשואה ועוד — ולהשוות בין קרנות בצורה פשוטה וברורה.</p>
+        <a class="btn btn-dark" href="https://funds.fair.co.il/search/funds" target="_blank" rel="noopener">הצצה למערכת</a>
+      </div>
+      <div class="info-card">
+        <span class="tag tag-orange">בקליק</span>
+        <h3>רכישה מיידית</h3>
+        <p>רק תגידו איזו קרן — ונרכוש אותה בשמכם. בלי טפסים, בלי סניפים, בלי זמני המתנה. 24/7.</p>
+        <a class="btn btn-dark" href="https://join.fair.co.il/" target="_blank" rel="noopener">להתחיל עכשיו</a>
+      </div>
+      <div class="info-card">
+        <span class="tag tag-orange">על אוטומט</span>
+        <h3>רכישה אוטומטית</h3>
+        <p>מגדירים מה, מתי וכמה — והקסם קורה לבד. הוראה קבועה שמשקיעה בשבילכם בעקביות, בלי לזכור ובלי לשכוח.</p>
+        <a class="btn btn-dark" href="https://www.fair.co.il/knowledge-center/" target="_blank" rel="noopener">איך זה עובד</a>
+      </div>
+      <div class="info-card">
+        <span class="tag tag-orange">בלי בנק באמצע</span>
+        <h3>הפקדה מהירה</h3>
+        <p>מפקידים כסף לחשבון בפעולה פשוטה וממשיכים מיידית במסחר. את הבירוקרטיה מול הבנק — תשאירו לנו.</p>
+        <a class="btn btn-dark" href="https://join.fair.co.il/" target="_blank" rel="noopener">לפתיחת חשבון</a>
+      </div>
+      <div class="info-card">
+        <span class="tag tag-orange">בזמן אמת</span>
+        <h3>המרת מט״ח אונליין</h3>
+        <p>המרת מט״ח מיידית ישירות באתר, בשער שמתעדכן בזמן אמת וללא עמלת המרה. החל מ־100$ בלבד.</p>
+        <a class="btn btn-dark" href="https://account.fair.co.il/login" target="_blank" rel="noopener">לאזור האישי</a>
+      </div>
+      <div class="info-card">
+        <span class="tag tag-orange">בונוס</span>
+        <h3>פק״מ אונליין</h3>
+        <p>תוך 10 דקות פותחים פיקדון בנקאי אונליין — בלי לפתוח חשבון בנק — בריבית גבוהה מהממוצע בשוק.</p>
+        <a class="btn btn-dark" href="https://join.fair.co.il/bank-deposit/register" target="_blank" rel="noopener">להקמת פיקדון</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="note">
+    <div class="note-box">
+      <div class="icon">⚡</div>
+      <div>
+        <strong>הרשמה תוך דקות</strong>
+        <p>פותחים חשבון אונליין, מפקידים החל מ־250 ₪ — ומהרגע הזה כל המערכת פתוחה בפניכם, מכל מכשיר.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="page-cta">
+    <p class="big">רוצים לראות את זה קורה?</p>
+    <a class="btn btn-orange" href="https://funds.fair.co.il" target="_blank" rel="noopener">הצצה למערכת בלי הרשמה</a>
+  </section>
+
+  <div class="back-row"><a class="back-link" href="#" data-nav="home">→ חזרה לכל העולמות</a></div>
+</main>
+
+<!-- ================= MODEL ================= -->
+<main id="page-model" class="page">
+  <section class="inner-hero ih-green">
+    <div class="crumb"><a href="#" data-nav="home">כל העולמות</a> ‹ המודל: שקוף ומשתלם</div>
+    <h1>בלי אותיות קטנות, זה פייר.</h1>
+    <p>
+      קוראים לנו fair כי זה בדיוק מה שאנחנו: מודל תמחור שקוף, בלי עמלות נסתרות ובלי הפתעות.
+      הנה כל מה שכדאי לדעת על איך זה עובד — ולמה זה משתלם.
+    </p>
+  </section>
+
+  <section class="cards-section">
+    <h2>ככה נראה הוגן</h2>
+    <p class="sec-sub">כל מה שאתם (לא) משלמים, שחור על גבי קרם</p>
+    <div class="cards-grid">
+      <div class="info-card">
+        <span class="tag tag-green">0 ₪</span>
+        <h3>בלי עמלות נסתרות</h3>
+        <p>אין דמי משמרת, אין עמלות קנייה ומכירה נסתרות, אין סעיפים מפתיעים. מה שרואים בתעריפון — זה מה שיש.</p>
+        <a class="btn btn-pink" href="https://www.fair.co.il/fees/" target="_blank" rel="noopener">לתעריפון המלא</a>
+      </div>
+      <div class="info-card">
+        <span class="tag tag-green">נגיש לכולם</span>
+        <h3>מתחילים מ־250 ₪</h3>
+        <p>השקעה ראשונה במינימום 250 ₪ — ואחר כך כמה שרוצים. אפשר גם לפתוח חשבון בלי לרכוש בכלל, רק כדי להסתכל.</p>
+        <a class="btn btn-pink" href="https://join.fair.co.il/" target="_blank" rel="noopener">לפתיחת חשבון</a>
+      </div>
+      <div class="info-card">
+        <span class="tag tag-green">שער אמת</span>
+        <h3>מט״ח בלי עמלת המרה</h3>
+        <p>המרת מט״ח בשער שמתעדכן בזמן אמת, ללא עמלת המרה. מה שהשוק נותן — זה מה שאתם מקבלים.</p>
+        <a class="btn btn-pink" href="https://account.fair.co.il/login" target="_blank" rel="noopener">לאזור האישי</a>
+      </div>
+      <div class="info-card">
+        <span class="tag tag-green">בלי כאב ראש</span>
+        <h3>ניכוי מס במקור</h3>
+        <p>אנחנו מנכים מס במקור בהתאם להוראות הדין — כך שאתם לא צריכים להתעסק עם חישובים ודיווחים.</p>
+        <a class="btn btn-pink" href="https://www.fair.co.il/about-us/" target="_blank" rel="noopener">עוד עלינו</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="note">
+    <div class="note-box">
+      <div class="icon">⚖️</div>
+      <div>
+        <strong>למה אנחנו יכולים להרשות לעצמנו להיות הוגנים?</strong>
+        <p>כי אנחנו פלטפורמה דיגיטלית, בלי סניפים ובלי מנגנונים כבדים. את החיסכון בתפעול אנחנו מגלגלים אליכם — בתמחור פשוט ושקוף.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="page-cta">
+    <p class="big">נשמע פייר? כי זה באמת ככה.</p>
+    <a class="btn btn-pink" href="https://join.fair.co.il/" target="_blank" rel="noopener">מצטרפים בכמה דקות</a>
+  </section>
+
+  <div class="back-row"><a class="back-link" href="#" data-nav="home">→ חזרה לכל העולמות</a></div>
+</main>
+
+<!-- ================= SECURITY ================= -->
+<main id="page-security" class="page">
+  <section class="inner-hero ih-coral">
+    <div class="crumb"><a href="#" data-nav="home">כל העולמות</a> ‹ ביטחון ורגולציה</div>
+    <h1>הכסף שלכם שמור, זה פייר.</h1>
+    <p>
+      חדשנות זה נחמד, אבל כשמדובר בכסף שלכם — ביטחון קודם לכול.
+      פייר היא חבר בורסה מפוקח, והכספים שלכם מוחזקים בנפרד, בנאמנות, תחת עין רגולטורית מתמדת.
+    </p>
+  </section>
+
+  <section class="cards-section">
+    <h2>שכבות ההגנה על הכסף שלכם</h2>
+    <p class="sec-sub">רגולציה, הפרדת כספים וטכנולוגיה — ביחד</p>
+    <div class="cards-grid">
+      <div class="info-card">
+        <span class="tag tag-coral">רגולציה</span>
+        <h3>חבר בורסה מפוקח</h3>
+        <p>פייר בעלת רישיון לחברות בבורסה בתל אביב ונמצאת תחת פיקוח שוטף שלה. אפשר לבדוק אותנו ברשימה הרשמית.</p>
+        <a class="btn btn-dark" href="https://market.tase.co.il/he/about_tase/tase_members/tase_members_list" target="_blank" rel="noopener">לרשימת חברי הבורסה</a>
+      </div>
+      <div class="info-card">
+        <span class="tag tag-coral">הפרדת כספים</span>
+        <h3>חשבונות נאמנות נפרדים</h3>
+        <p>כספי הלקוחות מופקדים בחשבונות מפוקחים בנאמנות, השמורה ללקוחות בלבד — בנפרד מכספי החברה.</p>
+        <a class="btn btn-dark" href="https://www.fair.co.il/about-us/" target="_blank" rel="noopener">קצת עלינו</a>
+      </div>
+      <div class="info-card">
+        <span class="tag tag-coral">אבטחת מידע</span>
+        <h3>הגנה על הפרטים שלכם</h3>
+        <p>תקשורת מוצפנת, אימות זהות בכניסה לחשבון ומדיניות פרטיות מפורטת — כי המידע שלכם שווה לא פחות מהכסף שלכם.</p>
+        <a class="btn btn-dark" href="https://www.fair.co.il/privacy-policy/" target="_blank" rel="noopener">למדיניות הפרטיות</a>
+      </div>
+      <div class="info-card">
+        <span class="tag tag-coral">שקיפות</span>
+        <h3>תקנונים והסכמים גלויים</h3>
+        <p>כל התקנונים, תנאי השימוש וההסכמים זמינים לקריאה באתר — לפני שאתם חותמים על שום דבר.</p>
+        <a class="btn btn-dark" href="https://www.fair.co.il/terms-of-use/" target="_blank" rel="noopener">לתנאי השימוש</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="note">
+    <div class="note-box">
+      <div class="icon">🔒</div>
+      <div>
+        <strong>יש לכם שאלה על אבטחה?</strong>
+        <p>הצוות שלנו זמין בוואטסאפ לכל שאלה — גם על ביטחון, רגולציה והגנה על החשבון שלכם.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="page-cta">
+    <p class="big">רגועים? עכשיו אפשר להתחיל.</p>
+    <a class="btn btn-pink" href="https://join.fair.co.il/" target="_blank" rel="noopener">לפתיחת חשבון מאובטח</a>
+  </section>
+
+  <div class="back-row"><a class="back-link" href="#" data-nav="home">→ חזרה לכל העולמות</a></div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-logo">fai<span>r</span></div>
+      <div class="footer-links">
+        <a href="https://funds.fair.co.il/search/funds" target="_blank" rel="noopener">איתור קרנות</a>
+        <a href="https://www.fair.co.il/about-us/" target="_blank" rel="noopener">קצת עלינו</a>
+        <a href="https://www.fair.co.il/knowledge-center/" target="_blank" rel="noopener">מרכז הידע</a>
+        <a href="https://www.fair.co.il/contact/" target="_blank" rel="noopener">יצירת קשר</a>
+        <a href="https://www.fair.co.il/fees/" target="_blank" rel="noopener">תעריפון</a>
+        <a href="https://www.fair.co.il/accessibility/" target="_blank" rel="noopener">הצהרת נגישות</a>
+      </div>
+    </div>
+    <p class="disclaimer">
+      רכישת יחידות של קרנות נאמנות על ידי הלקוח תהיה כפופה לפתיחת חשבון לקוח בפייר פיננשיאל טכנולוג׳יז בע״מ ("החברה") ותיעשה בהתאם לתנאי ההסכם לפתיחת חשבון ובהתאם לדין.
+      האמור בעמוד זה אינו מהווה הצעה או שידול לרכישת יחידות בקרנות נאמנות, ואינו מהווה ייעוץ/שיווק השקעות או תחליף לייעוץ/שיווק המתחשב בנתונים ובצרכים המיוחדים של כל אדם.
+      אין לראות באמור הבטחת תשואה או רווח. © 2020–2026 fair Financial Technologies Ltd.
+    </p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var pages = ['home','concepts','system','model','security'];
+  function show(name){
+    if(pages.indexOf(name)===-1) name='home';
+    pages.forEach(function(p){
+      document.getElementById('page-'+p).classList.toggle('active', p===name);
+    });
+    window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
+  }
+  function go(name){
+    if(('#'+name)!==location.hash){ location.hash = name; } else { show(name); }
+  }
+  document.querySelectorAll('[data-open]').forEach(function(el){
+    el.addEventListener('click', function(){ go(el.getAttribute('data-open')); });
+  });
+  document.querySelectorAll('[data-nav]').forEach(function(el){
+    el.addEventListener('click', function(e){ e.preventDefault(); go(el.getAttribute('data-nav')); });
+  });
+  window.addEventListener('hashchange', function(){ show(location.hash.replace('#','')); });
+  show(location.hash.replace('#','') || 'home');
+})();
+</script>
+</body>
+</html>
